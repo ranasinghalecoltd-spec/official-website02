@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RANASINGHALE CO., LTD | Japan Manpower Services</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --brand:#0f766e;   /* teal-700 */
+      --brand2:#115e59;  /* teal-800 */
+      --ink:#0b1220;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .font-display { font-family: "Playfair Display", Georgia, serif; }
+
+    /* Reveal animation (calm) */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Glass */
+    .glass { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(10px); }
+    .glass-dark { background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); }
+
+    /* Nav underline */
+    .navlink { position: relative; }
+    .navlink::after{
+      content:"";
+      position:absolute; left:0; bottom:-6px;
+      width:0; height:2px;
+      background: rgba(153,246,228,.9);
+      transition: width .25s ease;
+    }
+    .navlink:hover::after{ width:100%; }
+
+    /* Buttons */
+    .btn-primary{
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      box-shadow: 0 12px 24px rgba(15,118,110,.22);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+    .btn-primary:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(15,118,110,.30);
+      filter: saturate(1.05);
+    }
+
+    /* Divider */
+    .divider { height: 4px; background: linear-gradient(90deg, transparent, rgba(15,118,110,.85), transparent); }
+
+    /* Subtle premium pattern */
+    .pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(15,118,110,.10), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(20,184,166,.10), transparent 40%),
+        radial-gradient(circle at 55% 85%, rgba(2,132,199,.08), transparent 45%);
+    }
+
+    /* Hero background */
+    .hero-bg {
+      background-image: url('https://i.imgur.com/MHp7TPP.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+    }
+
+    /* Logo */
+    .brand-logo {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-white to-teal-50/40 text-slate-900">
+
+  <!-- Tiny bar (optional) -->
+  <div class="w-full text-center py-2 bg-amber-50 text-amber-900 text-sm font-semibold">
+    VS Code → Live Server → Open with Live Server
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 hero-bg"></div>
+
+    <!-- Cinematic overlay (readability first) -->
+    <div class="absolute inset-0 bg-gradient-to-br from-black/70 via-black/45 to-black/25"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,.10),transparent_45%)]"></div>
+
+    <!-- Header -->
+    <header class="relative z-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mt-4 rounded-2xl px-4 sm:px-6 py-4 glass-dark">
+          <div class="flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#home" class="flex items-center gap-3 min-w-0">
+              <img
+                src="https://i.imgur.com/MsqWHoF.png"
+                alt="RANASINGHALE Logo"
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain p-1 brand-logo"
+                loading="lazy"
+              />
+              <div class="min-w-0">
+                <div class="font-display text-lg sm:text-xl font-bold tracking-wide text-white truncate">
+                  RANASINGHALE CO., LTD
+                </div>
+                <div class="text-xs text-teal-200 tracking-widest truncate">
+                  株式会社ラナシンハレー
+                </div>
+              </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 text-sm text-white/90">
+              <a class="navlink hover:text-white" href="#about">About</a>
+              <a class="navlink hover:text-white" href="#services">Services</a>
+              <a class="navlink hover:text-white" href="#industries">Industries</a>
+              <a class="navlink hover:text-white" href="#contact">Contact</a>
+
+              <button id="lang-toggle"
+                class="ml-2 px-3 py-1.5 rounded-full glass text-white/90 hover:text-white transition">
+                <span id="lang-flag">🇬🇧</span>
+                <span id="lang-code" class="text-xs font-semibold ml-1">EN</span>
+              </button>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <button id="menuBtn"
+              class="md:hidden px-3 py-2 rounded-xl glass text-white/90 hover:text-white transition">
+              ☰
+            </button>
+          </div>
+
+          <!-- Mobile Nav panel -->
+          <div id="mobileMenu" class="md:hidden hidden pt-4">
+            <div class="flex flex-col gap-3 text-white/90 text-sm">
+              <a class="navlink hover:text-white" href="#about">About</a>
+              <a class="navlink hover:text-white" href="#services">Services</a>
+              <a class="navlink hover:text-white" href="#industries">Industries</a>
+              <a class="navlink hover:text-white" href="#contact">Contact</a>
+              <button id="lang-toggle-mobile"
+                class="w-fit mt-2 px-3 py-1.5 rounded-full glass text-white/90 hover:text-white transition">
+                <span id="lang-flag-m">🇬🇧</span>
+                <span id="lang-code-m" class="text-xs font-semibold ml-1">EN</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-20 sm:pb-28">
+      <div class="max-w-3xl">
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-white/90 text-sm font-semibold">
+          <span class="text-teal-200">●</span>
+          Trusted Recruitment Partner in Japan
+        </div>
+
+        <h1 class="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] drop-shadow">
+          Japan’s Trusted<br class="hidden sm:block">
+          Recruitment Partner<br class="hidden sm:block">
+          for Manufacturing & Engineering
+        </h1>
+
+        <p class="mt-5 text-white/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Driven by creativity, powered by trust — we connect skilled workers with Japanese factories
+          through a reliable, compliant, and people-first process.
+        </p>
+
+        <p class="mt-3 text-white/80 text-sm sm:text-base">
+          創造性に突き動かされ、信頼に支えられる。それが私たちの企業文化です。
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#services" class="btn-primary px-6 py-3 rounded-2xl text-white font-semibold inline-flex items-center gap-2">
+            View Services →
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-2xl bg-white/95 text-teal-900 font-semibold border border-white/70 hover:bg-white transition inline-flex items-center gap-2">
+            Contact Us <span class="text-teal-700">✉</span>
+          </a>
+        </div>
+
+        <!-- Trust stats -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="glass-dark rounded-2xl p-4 text-white/90">
+            <div class="text-2xl font-bold">Compliance</div>
+            <div class="text-xs text-white/70 mt-1">Visa & labor guidance</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-4 text-white/90">
+            <div class="text-2xl font-bold">Factory</div>
+            <div class="text-xs text-white/70 mt-1">Manufacturing focused</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-4 text-white/90 col-span-2 sm:col-span-1">
+            <div class="text-2xl font-bold">Bilingual</div>
+            <div class="text-xs text-white/70 mt-1">Japanese & English support</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider max-w-5xl mx-auto"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16 sm:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">
+          About Us
+        </span>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-bold text-slate-900">
+          Built in Japan, designed for trust.
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Born in Japan, RANASINGHALE CO., LTD specializes in skilled, reliable manpower solutions grounded in trust,
+          efficiency, and professionalism. We don’t just fill positions — we build long-term value through people who care and perform.
+        </p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-2 gap-10 items-start">
+        <!-- Story card -->
+        <div class="reveal rounded-3xl p-8 bg-white shadow-xl border border-slate-100 pattern">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center text-white text-2xl">
+            🏢
+          </div>
+          <h3 class="mt-6 text-2xl font-bold text-slate-900">Our Story</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            Founded in Japan, <strong>RANASINGHALE CO., LTD (株式会社ラナシンハレー)</strong> supports manufacturing and engineering companies
+            with staffing, coordination, and compliance-aware guidance — built for calm operations.
+          </p>
+
+          <div class="mt-6 grid sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-teal-50 p-4 text-center">
+              <div class="text-xl">🤝</div>
+              <div class="mt-1 text-xs font-semibold text-teal-900">Trust</div>
+            </div>
+            <div class="rounded-2xl bg-teal-50 p-4 text-center">
+              <div class="text-xl">⚡</div>
+              <div class="mt-1 text-xs font-semibold text-teal-900">Efficiency</div>
+            </div>
+            <div class="rounded-2xl bg-teal-50 p-4 text-center">
+              <div class="text-xl">🎯</div>
+              <div class="mt-1 text-xs font-semibold text-teal-900">Precision</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership + Promise -->
+        <div class="space-y-4">
+          <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center text-teal-800 text-2xl">
+              👤
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-teal-700 font-semibold">Chief Executive Officer</div>
+              <div class="text-xl font-bold text-slate-900">Aimi Ranasingha</div>
+              <div class="text-sm text-slate-500">Leading with vision and integrity</div>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center text-teal-800 text-2xl">
+              🧭
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-teal-700 font-semibold">Director</div>
+              <div class="text-xl font-bold text-slate-900">Ranasingha Patirana</div>
+              <div class="text-sm text-slate-500">Driving operational excellence</div>
+            </div>
+          </div>
+
+          <div class="reveal bg-gradient-to-br from-teal-800 to-teal-900 rounded-3xl p-7 text-white shadow-xl">
+            <div class="text-sm text-white/80">Our promise</div>
+            <div class="mt-2 text-2xl font-bold">Quality placements, calm operations.</div>
+            <div class="mt-3 text-white/85 leading-relaxed text-sm">
+              Pre-screened candidates, bilingual coordination, and a people-first process.
+              We aim for “no surprises” staffing — the best kind.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider max-w-5xl mx-auto"></div>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-16 sm:py-24 px-4 bg-gradient-to-b from-white to-teal-50/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">
+          Our Services
+        </span>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-bold">
+          Manpower solutions built on trust.
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Flexible staffing, long-term deployment, and on-site support — designed for manufacturing reality.
+        </p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal bg-white rounded-3xl p-7 shadow-lg border border-slate-100 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-800 text-xl">👷</div>
+          <h3 class="mt-5 font-bold text-slate-900">Skilled Labor Placement</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Trained workers for manufacturing, logistics, and specialized operations.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-7 shadow-lg border border-slate-100 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-800 text-xl">⏱️</div>
+          <h3 class="mt-5 font-bold text-slate-900">Temporary Staffing</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Peak seasons, sudden orders, special projects — covered smoothly.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-7 shadow-lg border border-slate-100 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-800 text-xl">🏗️</div>
+          <h3 class="mt-5 font-bold text-slate-900">Long-Term Deployment</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Stable teams for continuous production and long-term planning.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-7 shadow-lg border border-slate-100 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-800 text-xl">🧑‍🏭</div>
+          <h3 class="mt-5 font-bold text-slate-900">On-site Management</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Supervised teams to increase productivity, safety, and quality.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA strip -->
+      <div class="reveal mt-12 rounded-3xl bg-gradient-to-br from-teal-800 to-teal-900 p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div>
+          <div class="text-white/80 text-sm">Need workers fast?</div>
+          <div class="text-2xl font-bold mt-1">Tell us your requirements — we’ll propose a plan.</div>
+          <div class="text-white/85 text-sm mt-2">Manufacturing-focused staffing, with bilingual coordination.</div>
+        </div>
+        <a href="#contact" class="btn-primary px-6 py-3 rounded-2xl text-white font-semibold">
+          Request Consultation →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider max-w-5xl mx-auto"></div>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="py-16 sm:py-24 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">
+          Industries We Serve
+        </span>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-bold">
+          Expertise across sectors.
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          From production lines to logistics floors — we understand real on-site needs.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 text-center">
+          <div class="text-3xl">🏭</div>
+          <div class="mt-3 font-bold text-slate-900">Manufacturing</div>
+          <div class="text-xs text-slate-500 mt-1">Production • Assembly</div>
+        </div>
+        <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 text-center">
+          <div class="text-3xl">📦</div>
+          <div class="mt-3 font-bold text-slate-900">Logistics</div>
+          <div class="text-xs text-slate-500 mt-1">Warehouse • Distribution</div>
+        </div>
+        <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 text-center">
+          <div class="text-3xl">🧰</div>
+          <div class="mt-3 font-bold text-slate-900">Engineering</div>
+          <div class="text-xs text-slate-500 mt-1">Operators • Support</div>
+        </div>
+        <div class="reveal bg-white rounded-3xl p-6 shadow-lg border border-slate-100 text-center">
+          <div class="text-3xl">🍽️</div>
+          <div class="mt-3 font-bold text-slate-900">Food Processing</div>
+          <div class="text-xs text-slate-500 mt-1">Production • Packaging</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider max-w-5xl mx-auto"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16 sm:py-24 px-4 bg-gradient-to-b from-teal-50/70 to-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">
+          Get In Touch
+        </span>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-bold">
+          Let’s build something great together.
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Ready to optimize your workforce? Contact us today for a consultation.
+        </p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-2 gap-8 items-start">
+        <!-- Form -->
+        <div class="reveal bg-white rounded-3xl p-8 shadow-xl border border-slate-100">
+          <h3 class="text-2xl font-bold text-slate-900">Send us a message</h3>
+          <p class="text-sm text-slate-500 mt-2">Demo success message (no backend yet).</p>
+
+          <form id="contact-form" class="mt-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-sm font-semibold text-slate-700">Full Name</label>
+                <input required class="mt-2 w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-slate-700">Company</label>
+                <input class="mt-2 w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400" placeholder="Company name" />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-semibold text-slate-700">Email</label>
+              <input required type="email" class="mt-2 w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400" placeholder="you@company.com" />
+            </div>
+
+            <div>
+              <label class="text-sm font-semibold text-slate-700">Service Interest</label>
+              <select class="mt-2 w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400">
+                <option value="">Select a service</option>
+                <option>Skilled Labor Placement</option>
+                <option>Temporary Staffing</option>
+                <option>Long-Term Deployment</option>
+                <option>On-site Labor Management</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-sm font-semibold text-slate-700">Message</label>
+              <textarea required rows="4" class="mt-2 w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400 resize-none" placeholder="Tell us about your staffing needs..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3.5 rounded-2xl text-white font-semibold">
+              Send Message →
+            </button>
+
+            <div id="success" class="hidden mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+              ✅ Message sent (demo). We’ll get back to you within 24 hours.
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact info -->
+        <div class="space-y-6">
+          <div class="reveal bg-gradient-to-br from-teal-800 to-teal-900 rounded-3xl p-8 text-white shadow-xl">
+            <h3 class="text-2xl font-bold">Contact Information</h3>
+
+            <div class="mt-6 space-y-5 text-white/90 text-sm">
+              <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">✉</div>
+                <div>
+                  <div class="font-semibold">Email</div>
+                  <a class="text-teal-200 hover:text-white transition" href="mailto:info@ranasinghale.jp">info@ranasinghale.jp</a>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">☎</div>
+                <div>
+                  <div class="font-semibold">Phone</div>
+                  <a class="text-teal-200 hover:text-white transition" href="tel:+81567431770">0567-43-1770</a>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">📍</div>
+                <div>
+                  <div class="font-semibold">Address</div>
+                  <div class="text-teal-100/90">
+                    107-1, Shimoroku, Uguiuracho,<br>
+                    Yatomi-shi, Aichi-ken, Japan
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">🕘</div>
+                <div>
+                  <div class="font-semibold">Business Hours</div>
+                  <div class="text-teal-100/90">Mon - Fri: 9:00 - 18:00 JST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-3xl p-7 shadow-lg border border-slate-100">
+            <h4 class="font-bold text-slate-900">Why Choose Us?</h4>
+            <ul class="mt-4 space-y-3 text-sm text-slate-600">
+              <li class="flex gap-2"><span class="text-teal-700">✓</span> Pre-screened and qualified workers</li>
+              <li class="flex gap-2"><span class="text-teal-700">✓</span> Bilingual coordination (Japanese & English)</li>
+              <li class="flex gap-2"><span class="text-teal-700">✓</span> Fast, flexible deployment</li>
+              <li class="flex gap-2"><span class="text-teal-700">✓</span> Ethical, people-first staffing process</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-teal-950 text-white/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://i.imgur.com/MsqWHoF.png"
+            alt="RANASINGHALE Logo"
+            class="w-10 h-10 rounded-xl object-contain p-1 brand-logo"
+            loading="lazy"
+          />
+          <div>
+            <div class="font-display text-lg font-bold">RANASINGHALE CO., LTD</div>
+            <div class="text-xs text-white/70 mt-1">株式会社ラナシンハレー</div>
+          </div>
+        </div>
+        <div class="text-sm text-white/75">
+          © 2026 RANASINGHALE CO., LTD • CEO: Aimi Ranasingha • Director: Ranasingha Patirana
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn?.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+    // Demo form success
+    const form = document.getElementById("contact-form");
+    const success = document.getElementById("success");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      success.classList.remove("hidden");
+      setTimeout(() => success.classList.add("hidden"), 3000);
+      form.reset();
+    });
+
+    // Reveal on scroll
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("show"); });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    // Language toggle (UI demo only)
+    let jp = false;
+    function syncLang(){
+      const f1 = document.getElementById("lang-flag");
+      const c1 = document.getElementById("lang-code");
+      const f2 = document.getElementById("lang-flag-m");
+      const c2 = document.getElementById("lang-code-m");
+      const flag = jp ? "🇯🇵" : "🇬🇧";
+      const code = jp ? "JP" : "EN";
+      if (f1) f1.textContent = flag; if (c1) c1.textContent = code;
+      if (f2) f2.textContent = flag; if (c2) c2.textContent = code;
+    }
+    document.getElementById("lang-toggle")?.addEventListener("click", () => { jp = !jp; syncLang(); });
+    document.getElementById("lang-toggle-mobile")?.addEventListener("click", () => { jp = !jp; syncLang(); });
+  </script>
+</body>
+</html>
